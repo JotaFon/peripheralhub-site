@@ -14,16 +14,18 @@
     a.addEventListener('click', () => { try { localStorage.setItem('ph-lang', a.dataset.lang); } catch (e) {} });
   });
 
-  // A hint for visitors on other systems; the Mac download works from any of them.
-  (function () {
+  // The visitor's system: a hint beside the downloads, and the install steps that open first.
+  const system = (function () {
     const ua = navigator.userAgent;
     const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    if (/Android|iPhone|iPad|iPod/i.test(ua)) return 'mobile';
+    if (/Win/i.test(platform)) return 'windows';
+    if (/Linux|X11/i.test(platform) && !/CrOS/i.test(ua)) return 'linux';
+    return null;
+  })();
+  (function () {
     const note = document.querySelector('.os-note');
-    let key = null;
-    if (/Android|iPhone|iPad|iPod/i.test(ua)) key = 'mobile';
-    else if (/Win/i.test(platform)) key = 'windows';
-    else if (/Linux|X11/i.test(platform) && !/CrOS/i.test(ua)) key = 'linux';
-    if (note && key && note.dataset[key]) { note.textContent = note.dataset[key]; note.hidden = false; }
+    if (note && system && note.dataset[system]) { note.textContent = note.dataset[system]; note.hidden = false; }
   })();
 
   // Headlines: each word goes in a mask so it can rise into place. Punctuation right after an
@@ -183,6 +185,40 @@
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', request);
   request();
+
+  // Install steps: one system at a time, starting with the visitor's own. Without this script
+  // the lists follow one another, each under its name.
+  (function () {
+    const list = document.querySelector('.os-tabs');
+    if (!list) return;
+    const tabs = all('[role="tab"]', list), panels = all('.os-panel');
+    if (tabs.length < 2) return;
+    function show(os, focus) {
+      tabs.forEach((tab) => {
+        const on = tab.dataset.os === os;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (on && focus) tab.focus();
+      });
+      panels.forEach((panel) => { panel.hidden = panel.dataset.os !== os; });
+      request();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => show(tab.dataset.os));
+      tab.addEventListener('keydown', (ev) => {
+        const step = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        ev.preventDefault();
+        show(tabs[(i + step + tabs.length) % tabs.length].dataset.os, true);
+      });
+    });
+    panels.forEach((panel) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', 'tab-' + panel.dataset.os);
+    });
+    list.hidden = false;
+    show(tabs.some((tab) => tab.dataset.os === system) ? system : 'mac');
+  })();
 
   // The hero headline starts once the page has painted.
   requestAnimationFrame(() => requestAnimationFrame(() => {

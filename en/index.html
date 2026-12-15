@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="es" href="https://peripheralhub.site/es/">
   <link rel="alternate" hreflang="x-default" href="https://peripheralhub.site/">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../styles.css?v=270ee7f7">
+  <link rel="stylesheet" href="../styles.css?v=006acf36">
   <script>
     // "js" lets the styles hide what animates in. If the page script never runs, show everything.
     document.documentElement.classList.add('js');
@@ -273,24 +273,76 @@
       <div class="wrap">
         <header class="section-head">
           <p class="kicker reveal"><b>03</b>Install</p>
-          <h2 data-split>How to install on a Mac</h2>
-          <p class="section-lead reveal">This test version has not gone through Apple's check (notarization) yet, so macOS asks for one extra confirmation the first time.</p>
+          <h2 data-split>How to install</h2>
+          
+          <div class="os-tabs reveal" role="tablist" aria-label="System" hidden>
+            <button type="button" class="button small secondary" role="tab" id="tab-mac" data-os="mac" aria-controls="install-mac" aria-selected="true">Mac</button>
+            <button type="button" class="button small secondary" role="tab" id="tab-windows" data-os="windows" aria-controls="install-windows" aria-selected="false">Windows</button>
+            <button type="button" class="button small secondary" role="tab" id="tab-linux" data-os="linux" aria-controls="install-linux" aria-selected="false">Linux</button>
+          </div>
+          
         </header>
-        <ol class="steps" data-scroll="0.55">
-          <li class="reveal"><span class="step-n">1</span><h3>Download and drag</h3><p>Open the downloaded file and drag Peripheral Hub to the Applications folder.</p></li>
-          <li class="reveal"><span class="step-n">2</span><h3>Open it once</h3><p>macOS says it could not verify the developer. Close the message.</p></li>
-          <li class="reveal"><span class="step-n">3</span><h3>Allow it in Settings</h3><p>In System Settings › Privacy & Security, click <em>Open Anyway</em> next to Peripheral Hub and confirm with your Mac password.</p></li>
-        </ol>
-        <div class="perms reveal">
-          <h3>Permissions the app asks for, only when needed</h3>
-          <dl>
-            <div><dt>Input Monitoring</dt><dd>To set up mice and keyboards.</dd></div>
-            <div><dt>Bluetooth</dt><dd>For Bluetooth headphones and peripherals.</dd></div>
-            <div><dt>Accessibility</dt><dd>Only if you put system actions on mouse buttons.</dd></div>
-            <div><dt>System Audio Recording</dt><dd>Only if you turn on the system equalizer.</dd></div>
-          </dl>
-          <p class="tip">Using the mouse maker's own app? Quit it before changing mouse buttons in Peripheral Hub: both compete for the same buttons.</p>
+        <div class="os-panel" id="install-mac" data-os="mac">
+          <h3 class="os-name">On a Mac</h3>
+          <p class="section-lead reveal">This test version has not gone through Apple's check (notarization) yet, so macOS asks for one extra confirmation the first time.</p>
+          <ol class="steps" data-scroll="0.55">
+            <li class="reveal"><span class="step-n">1</span><h3>Download and drag</h3><p>Open the downloaded file and drag Peripheral Hub to the Applications folder.</p></li>
+            <li class="reveal"><span class="step-n">2</span><h3>Open it once</h3><p>macOS says it could not verify the developer. Close the message.</p></li>
+            <li class="reveal"><span class="step-n">3</span><h3>Allow it in Settings</h3><p>In System Settings › Privacy & Security, click <em>Open Anyway</em> next to Peripheral Hub and confirm with your Mac password.</p></li>
+          </ol>
+          <div class="perms reveal">
+            <h3>Permissions the app asks for, only when needed</h3>
+            <dl>
+              <div><dt>Input Monitoring</dt><dd>To set up mice and keyboards.</dd></div>
+              <div><dt>Bluetooth</dt><dd>For Bluetooth headphones and peripherals.</dd></div>
+              <div><dt>Accessibility</dt><dd>Only if you put system actions on mouse buttons.</dd></div>
+              <div><dt>System Audio Recording</dt><dd>Only if you turn on the system equalizer.</dd></div>
+            </dl>
+            <p class="tip">Using the mouse maker's own app? Quit it before changing mouse buttons in Peripheral Hub: both compete for the same buttons.</p>
+          </div>
         </div>
+        
+        <div class="os-panel" id="install-windows" data-os="windows">
+          <h3 class="os-name">On Windows</h3>
+          <p class="section-lead reveal">The installer is not digitally signed yet, so Windows usually shows a warning before it opens.</p>
+          <ol class="steps" data-scroll="0.55">
+            <li class="reveal"><span class="step-n">1</span><h3>Download and open</h3><p>Open the downloaded file, <em>PeripheralHub-0.3.0-windows.exe</em>. Your browser may ask you to confirm that you want to keep it.</p></li>
+            <li class="reveal"><span class="step-n">2</span><h3>Get past the warning</h3><p>If the <em>Windows protected your PC</em> screen appears, click <em>More info</em> and then <em>Run anyway</em>.</p></li>
+            <li class="reveal"><span class="step-n">3</span><h3>Install and open</h3><p>Follow the installer to the end and open Peripheral Hub from the Start menu.</p></li>
+          </ol>
+          <div class="perms reveal">
+            <h3>Worth knowing before you install</h3>
+            <dl>
+              <div><dt>Systems</dt><dd>Windows 10 and 11, 64-bit.</dd></div>
+              <div><dt>No administrator password</dt><dd>The installer puts the app in your Windows account only.</dd></div>
+              <div><dt>The maker's app</dt><dd>If you use the mouse maker's own app, quit it before changing mouse buttons in Peripheral Hub: both compete for the same buttons.</dd></div>
+              <div><dt>To remove it</dt><dd>In Settings › Apps, find Peripheral Hub and uninstall it.</dd></div>
+            </dl>
+            <p class="tip">This version has not yet been tested with real devices on Windows. If something does not work, tell us with the Send feedback button on this page.</p>
+          </div>
+        </div>
+        
+        
+        <div class="os-panel" id="install-linux" data-os="linux">
+          <h3 class="os-name">On Linux</h3>
+          <p class="section-lead reveal">It is a .deb package, installed from the terminal. It asks for the administrator password because it also installs the rules that let the app talk to your devices.</p>
+          <ol class="steps" data-scroll="0.55">
+            <li class="reveal"><span class="step-n">1</span><h3>Download the package</h3><p>Download <em>PeripheralHub-0.3.0-linux.deb</em> and note the folder it was saved in.</p></li>
+            <li class="reveal"><span class="step-n">2</span><h3>Install from the terminal</h3><p>Open a terminal in that folder and run <code>sudo apt install <span>./PeripheralHub-0.3.0-linux.deb</span></code></p></li>
+            <li class="reveal"><span class="step-n">3</span><h3>Open the app</h3><p>Look for Peripheral Hub in the applications menu.</p></li>
+          </ol>
+          <div class="perms reveal">
+            <h3>Worth knowing before you install</h3>
+            <dl>
+              <div><dt>Systems</dt><dd>Ubuntu 22.04, Debian 12 or newer, on a 64-bit (x86) computer.</dd></div>
+              <div><dt>What the package installs</dt><dd>Besides the app, two udev rules. One lets programs in your session read and write Logitech devices without being root. The other lets mouse buttons click and press keys; with it, any program in your session can type and click.</dd></div>
+              <div><dt>Clicks and keys on buttons</dt><dd>For that part to work, sign out and back in after installing.</dd></div>
+              <div><dt>To remove it</dt><dd><code>sudo apt remove peripheral-hub</code> takes out the app and both rules.</dd></div>
+            </dl>
+            <p class="tip">This version has not yet been tested with real devices on Linux. If something does not work, tell us with the Send feedback button on this page.</p>
+          </div>
+        </div>
+        
       </div>
     </section>
 
@@ -355,6 +407,6 @@
     </div>
   </footer>
 
-  <script src="../app.js?v=270ee7f7"></script>
+  <script src="../app.js?v=006acf36"></script>
 </body>
 </html>

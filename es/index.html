@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="es" href="https://peripheralhub.site/es/">
   <link rel="alternate" hreflang="x-default" href="https://peripheralhub.site/">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../styles.css?v=270ee7f7">
+  <link rel="stylesheet" href="../styles.css?v=006acf36">
   <script>
     // "js" lets the styles hide what animates in. If the page script never runs, show everything.
     document.documentElement.classList.add('js');
@@ -273,24 +273,76 @@
       <div class="wrap">
         <header class="section-head">
           <p class="kicker reveal"><b>03</b>Instalar</p>
-          <h2 data-split>Cómo instalar en Mac</h2>
-          <p class="section-lead reveal">Esta versión de prueba aún no pasó por la verificación de Apple (notarización), así que macOS pide una confirmación extra la primera vez.</p>
+          <h2 data-split>Cómo instalar</h2>
+          
+          <div class="os-tabs reveal" role="tablist" aria-label="Sistema" hidden>
+            <button type="button" class="button small secondary" role="tab" id="tab-mac" data-os="mac" aria-controls="install-mac" aria-selected="true">Mac</button>
+            <button type="button" class="button small secondary" role="tab" id="tab-windows" data-os="windows" aria-controls="install-windows" aria-selected="false">Windows</button>
+            <button type="button" class="button small secondary" role="tab" id="tab-linux" data-os="linux" aria-controls="install-linux" aria-selected="false">Linux</button>
+          </div>
+          
         </header>
-        <ol class="steps" data-scroll="0.55">
-          <li class="reveal"><span class="step-n">1</span><h3>Descarga y arrastra</h3><p>Abre el archivo descargado y arrastra Peripheral Hub a la carpeta Aplicaciones.</p></li>
-          <li class="reveal"><span class="step-n">2</span><h3>Ábrela una vez</h3><p>macOS avisa que no pudo verificar al desarrollador. Cierra el aviso.</p></li>
-          <li class="reveal"><span class="step-n">3</span><h3>Permítela en Configuración</h3><p>En Configuración del Sistema › Privacidad y seguridad, haz clic en <em>Abrir de todas formas</em> junto a Peripheral Hub y confirma con la contraseña del Mac.</p></li>
-        </ol>
-        <div class="perms reveal">
-          <h3>Permisos que pide la app, solo cuando los necesita</h3>
-          <dl>
-            <div><dt>Monitoreo de entrada</dt><dd>Para configurar mouses y teclados.</dd></div>
-            <div><dt>Bluetooth</dt><dd>Para auriculares y periféricos Bluetooth.</dd></div>
-            <div><dt>Accesibilidad</dt><dd>Solo si pones acciones del sistema en los botones del mouse.</dd></div>
-            <div><dt>Grabación de audio del sistema</dt><dd>Solo si activas el ecualizador del sistema.</dd></div>
-          </dl>
-          <p class="tip">¿Usas la app del fabricante del mouse? Ciérrala antes de cambiar los botones del mouse en Peripheral Hub: las dos se disputan los mismos botones.</p>
+        <div class="os-panel" id="install-mac" data-os="mac">
+          <h3 class="os-name">En Mac</h3>
+          <p class="section-lead reveal">Esta versión de prueba aún no pasó por la verificación de Apple (notarización), así que macOS pide una confirmación extra la primera vez.</p>
+          <ol class="steps" data-scroll="0.55">
+            <li class="reveal"><span class="step-n">1</span><h3>Descarga y arrastra</h3><p>Abre el archivo descargado y arrastra Peripheral Hub a la carpeta Aplicaciones.</p></li>
+            <li class="reveal"><span class="step-n">2</span><h3>Ábrela una vez</h3><p>macOS avisa que no pudo verificar al desarrollador. Cierra el aviso.</p></li>
+            <li class="reveal"><span class="step-n">3</span><h3>Permítela en Configuración</h3><p>En Configuración del Sistema › Privacidad y seguridad, haz clic en <em>Abrir de todas formas</em> junto a Peripheral Hub y confirma con la contraseña del Mac.</p></li>
+          </ol>
+          <div class="perms reveal">
+            <h3>Permisos que pide la app, solo cuando los necesita</h3>
+            <dl>
+              <div><dt>Monitoreo de entrada</dt><dd>Para configurar mouses y teclados.</dd></div>
+              <div><dt>Bluetooth</dt><dd>Para auriculares y periféricos Bluetooth.</dd></div>
+              <div><dt>Accesibilidad</dt><dd>Solo si pones acciones del sistema en los botones del mouse.</dd></div>
+              <div><dt>Grabación de audio del sistema</dt><dd>Solo si activas el ecualizador del sistema.</dd></div>
+            </dl>
+            <p class="tip">¿Usas la app del fabricante del mouse? Ciérrala antes de cambiar los botones del mouse en Peripheral Hub: las dos se disputan los mismos botones.</p>
+          </div>
         </div>
+        
+        <div class="os-panel" id="install-windows" data-os="windows">
+          <h3 class="os-name">En Windows</h3>
+          <p class="section-lead reveal">El instalador todavía no tiene firma digital, así que Windows suele mostrar un aviso antes de abrirlo.</p>
+          <ol class="steps" data-scroll="0.55">
+            <li class="reveal"><span class="step-n">1</span><h3>Descarga y abre</h3><p>Abre el archivo descargado, <em>PeripheralHub-0.3.0-windows.exe</em>. El navegador puede pedirte que confirmes que quieres conservarlo.</p></li>
+            <li class="reveal"><span class="step-n">2</span><h3>Pasa el aviso</h3><p>Si aparece la pantalla <em>Windows protegió su PC</em>, haz clic en <em>Más información</em> y luego en <em>Ejecutar de todas formas</em>.</p></li>
+            <li class="reveal"><span class="step-n">3</span><h3>Instala y abre</h3><p>Sigue el instalador hasta el final y abre Peripheral Hub desde el menú Inicio.</p></li>
+          </ol>
+          <div class="perms reveal">
+            <h3>Conviene saber antes de instalar</h3>
+            <dl>
+              <div><dt>Sistemas</dt><dd>Windows 10 y 11 de 64 bits.</dd></div>
+              <div><dt>Sin contraseña de administrador</dt><dd>El instalador pone la app solo en tu cuenta de Windows.</dd></div>
+              <div><dt>La app del fabricante</dt><dd>Si usas la app del fabricante del mouse, ciérrala antes de cambiar los botones del mouse en Peripheral Hub: las dos se disputan los mismos botones.</dd></div>
+              <div><dt>Para quitarla</dt><dd>En Configuración › Aplicaciones, busca Peripheral Hub y desinstálala.</dd></div>
+            </dl>
+            <p class="tip">Esta versión todavía no se probó con dispositivos reales en Windows. Si algo no funciona, cuéntanos con el botón Enviar comentarios de esta página.</p>
+          </div>
+        </div>
+        
+        
+        <div class="os-panel" id="install-linux" data-os="linux">
+          <h3 class="os-name">En Linux</h3>
+          <p class="section-lead reveal">Es un paquete .deb que se instala desde la terminal. Pide la contraseña de administrador porque también instala las reglas que permiten a la app hablar con tus dispositivos.</p>
+          <ol class="steps" data-scroll="0.55">
+            <li class="reveal"><span class="step-n">1</span><h3>Descarga el paquete</h3><p>Descarga <em>PeripheralHub-0.3.0-linux.deb</em> y fíjate en qué carpeta quedó.</p></li>
+            <li class="reveal"><span class="step-n">2</span><h3>Instala desde la terminal</h3><p>Abre una terminal en esa carpeta y ejecuta <code>sudo apt install <span>./PeripheralHub-0.3.0-linux.deb</span></code></p></li>
+            <li class="reveal"><span class="step-n">3</span><h3>Abre la app</h3><p>Busca Peripheral Hub en el menú de aplicaciones.</p></li>
+          </ol>
+          <div class="perms reveal">
+            <h3>Conviene saber antes de instalar</h3>
+            <dl>
+              <div><dt>Sistemas</dt><dd>Ubuntu 22.04, Debian 12 o más recientes, en un equipo de 64 bits (x86).</dd></div>
+              <div><dt>Qué instala el paquete</dt><dd>Además de la app, dos reglas de udev. Una permite a los programas de tu sesión leer y escribir en dispositivos Logitech sin ser root. La otra permite que los botones del mouse hagan clics y pulsen teclas; con ella, cualquier programa de tu sesión puede escribir y hacer clic.</dd></div>
+              <div><dt>Clics y teclas en los botones</dt><dd>Para que esa parte funcione, cierra la sesión y vuelve a entrar después de instalar.</dd></div>
+              <div><dt>Para quitarla</dt><dd><code>sudo apt remove peripheral-hub</code> quita la app y las dos reglas.</dd></div>
+            </dl>
+            <p class="tip">Esta versión todavía no se probó con dispositivos reales en Linux. Si algo no funciona, cuéntanos con el botón Enviar comentarios de esta página.</p>
+          </div>
+        </div>
+        
       </div>
     </section>
 
@@ -355,6 +407,6 @@
     </div>
   </footer>
 
-  <script src="../app.js?v=270ee7f7"></script>
+  <script src="../app.js?v=006acf36"></script>
 </body>
 </html>

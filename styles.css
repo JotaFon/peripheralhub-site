@@ -411,6 +411,18 @@ figcaption { margin-top: 14px; font-size: 0.84rem; color: var(--muted); max-widt
 .steps h3 { margin: 16px 0 8px; font-size: 1.2rem; }
 .steps p { color: var(--muted); font-size: 1rem; max-width: 26em; }
 .steps em { font-style: normal; font-weight: 600; color: var(--ink); }
+.steps p { overflow-wrap: anywhere; }
+.steps code, .perms code { font: 0.88em/1.5 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.steps code { display: block; margin-top: 10px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+/* A command that does not fit breaks at the space before the file, never inside its name. */
+.steps code span { white-space: nowrap; }
+/* Install steps, one system at a time. Without the page script the tabs stay hidden and the
+   lists follow one another, each under its name. */
+.os-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.os-tabs[hidden] { display: none; }
+.os-tabs .button[aria-selected="true"] { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+.os-name { margin-top: clamp(48px, 6vw, 88px); font: 600 clamp(1.4rem, 2.1vw, 1.9rem)/1.15 var(--serif); letter-spacing: -0.015em; }
+.js .os-name { display: none; }
 .perms { margin-top: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px clamp(32px, 6vw, 96px); align-items: start; }
 .perms h3 { font: 600 clamp(1.4rem, 2.1vw, 1.9rem)/1.15 var(--serif); letter-spacing: -0.015em; }
 .perms dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 40px; }
