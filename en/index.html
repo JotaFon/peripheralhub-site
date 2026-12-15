@@ -11,10 +11,17 @@
   <link rel="alternate" hreflang="es" href="https://peripheralhub.site/es/">
   <link rel="alternate" hreflang="x-default" href="https://peripheralhub.site/">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../styles.css?v=270ee7f7">
+  <script>
+    // "js" lets the styles hide what animates in. If the page script never runs, show everything.
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.PH_READY) document.documentElement.classList.remove('js'); }, 3000);
+  </script>
 </head>
 <body>
+  <a class="skip" href="#recursos">Skip to content</a>
+  <div class="progress" aria-hidden="true"><i></i></div>
+
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#topo" aria-label="Peripheral Hub, home">
@@ -33,239 +40,321 @@
   </header>
 
   <main id="topo">
-    <section class="hero wrap" id="baixar">
-      <h1>Your <span class="with-sprite"><img class="sprite" src="../assets/devices/mouse.png" alt="" width="64" height="64" data-sprite="mouse">mouse</span>, <span class="with-sprite"><img class="sprite" src="../assets/devices/keyboard.png" alt="" width="64" height="64" data-sprite="keyboard">keyboard</span> and <span class="with-sprite"><img class="sprite" src="../assets/devices/headphones.png" alt="" width="64" height="64" data-sprite="headphones">headphones</span> in one place.</h1>
-      <div class="hero-row">
-        <p class="lead">See the battery of everything that is connected, program your mouse buttons, make the wheel scroll smoothly and control your headphones' noise cancelling. From an icon next to the clock, with no account and no ads.</p>
-        <div class="hero-get">
-          <div class="cta">
-            <a class="button" href="../downloads/PeripheralHub-0.3.0.dmg" download>
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path class="arrow" d="M9 2v9m0 0 3.5-3.5M9 11 5.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 14.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              Download for Mac
-            </a>
-            
-            <a class="link" href="#instalar">How to install</a>
+    <section class="hero" id="baixar">
+      <div class="hero-bg" aria-hidden="true"><canvas class="pixels"></canvas></div>
+      <div class="wrap">
+        <p class="eyebrow"><i></i>Test version 0.3.0</p>
+        <h1 data-split>Your <span class="with-sprite"><img class="sprite" src="../assets/devices/mouse.png" alt="" width="64" height="64" data-sprite="mouse">mouse</span>, <span class="with-sprite"><img class="sprite" src="../assets/devices/keyboard.png" alt="" width="64" height="64" data-sprite="keyboard">keyboard</span> and <span class="with-sprite"><img class="sprite" src="../assets/devices/headphones.png" alt="" width="64" height="64" data-sprite="headphones">headphones</span> in one place.</h1>
+        <div class="hero-row">
+          <p class="lead">See the battery of everything that is connected, program your mouse buttons, make the wheel scroll smoothly and control your headphones' noise cancelling. From an icon next to the clock, with no account and no ads.</p>
+          <div class="hero-get">
+            <div class="cta">
+              <a class="button big" href="../downloads/PeripheralHub-0.3.0.dmg" download>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path class="arrow" d="M9 2v9m0 0 3.5-3.5M9 11 5.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 14.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span>Download for Mac</span>
+              </a>
+              
+              <a class="link" href="#instalar">How to install</a>
+            </div>
+            <p class="meta">Mac: 14.3 MB · macOS 15 or later</p>
+            <ul class="platforms" aria-label="Systems"><li class="ready">macOS · available</li><li>Windows · in development</li><li>Linux · in development</li></ul>
+            <p class="os-note" data-windows="The Windows version is in development. For now, the download available is the Mac one." data-linux="The Linux version is in development. For now, the download available is the Mac one." data-mobile="Peripheral Hub is a desktop app. Open this page on your computer to download it." hidden></p>
           </div>
-          <p class="meta">Test version 0.3.0 · Mac: 14.3 MB · macOS 15 or later</p>
-          <ul class="platforms" aria-label="Systems"><li class="ready">macOS · available</li><li>Windows · in development</li><li>Linux · in development</li></ul>
-          <p class="os-note" data-windows="The Windows version is in development. For now, the download available is the Mac one." data-linux="The Linux version is in development. For now, the download available is the Mac one." data-mobile="Peripheral Hub is a desktop app. Open this page on your computer to download it." hidden></p>
         </div>
-      </div>
-      <div class="hero-shot">
-        <div class="frame">
-          <picture>
-            <source srcset="../assets/shots/en/devices-dark.png" media="(prefers-color-scheme: dark)">
-            <img src="../assets/shots/en/devices-light.png" width="1180" height="820" alt="Peripheral Hub home screen with a keyboard, an MX Vertical mouse at 100% battery and WH-1000XM5 headphones.">
-          </picture>
-        </div>
-        <div class="frame popover">
-          <picture>
-            <source srcset="../assets/shots/en/menubar-dark.png" media="(prefers-color-scheme: dark)">
-            <img src="../assets/shots/en/menubar-light.png" width="340" height="440" alt="Peripheral Hub menu next to the clock, with the mouse battery and the system equalizer.">
-          </picture>
-        </div>
-      </div>
-    </section>
-
-    <section id="recursos" class="wrap section split">
-      <header class="split-head">
-        <h2>What it does</h2>
-        <p class="section-lead">Everything runs on your computer, without installing each maker's software. What is still being tested is marked.</p>
-      </header>
-      <ul class="feature-list">
-        <li class="reveal"><img class="sprite" src="../assets/devices/headset.png" alt="" width="64" height="64" data-sprite="headset"><div><h3>Battery always in sight</h3><p>Percentage next to the clock, a notice when it runs low and a history of the last days. The app only shows numbers the device or the system report: never a made-up battery level.</p></div><span class="scope">Any brand</span></li>
-        <li class="reveal"><img class="sprite" src="../assets/devices/mx-ergo.png" alt="" width="64" height="64" data-sprite="mx-ergo"><div><h3>Buttons your way</h3><p>Switch desktops with the side buttons, see all your windows or use gestures with the middle button. You can have different actions in each app and adjust the sensitivity (DPI).</p></div><span class="scope">Logitech mice</span></li>
-        <li class="reveal"><img class="sprite" src="../assets/devices/mouse.png" alt="" width="64" height="64" data-sprite="mouse"><div><h3>Smooth scrolling</h3><p>Each click of the wheel glides instead of jumping. Pick the speed and the direction of the wheel alone, without touching the trackpad.</p></div><span class="scope">Any mouse with a wheel</span></li>
-        <li class="reveal"><img class="sprite" src="../assets/devices/headphones.png" alt="" width="64" height="64" data-sprite="headphones"><div><h3>Noise and sound</h3><p>Noise cancelling, ambient mode, the headphones' own equalizer and Speak-to-Chat, without reaching for your phone. Tested on the WH-1000XM5.</p></div><span class="scope">Sony headphones</span></li>
-        <li class="reveal"><img class="sprite" src="../assets/devices/speaker.png" alt="" width="64" height="64" data-sprite="speaker"><div><h3>System equalizer</h3><p>Shapes the sound of every app, with presets and a curve for each output. Today it works on wired output; not yet on Bluetooth headphones.</p></div><span class="scope beta">Beta</span></li>
-        <li class="reveal"><img class="sprite" src="../assets/devices/usb-receiver.png" alt="" width="64" height="64" data-sprite="usb-receiver"><div><h3>Profiles and backup</h3><p>Save your settings in profiles and switch with one click. Move everything to another computer in a single file.</p></div><span class="scope">Every device</span></li>
-      </ul>
-    </section>
-
-    <section class="wrap section showcase">
-      <div class="show-row">
-        <div class="show-text reveal"><h2>One button, one action, one app at a time</h2><p>In the browser the Back button goes back a page; in the file manager, it goes back a folder. Whatever you leave alone follows the general choice. Works with Logitech mice through Logitech's own protocol, without Logi Options+.</p></div>
-        <figure class="reveal">
-          <div class="frame">
+        <div class="hero-shot" data-scroll="0.7">
+          <div class="frame window">
             <picture>
-              <source srcset="../assets/shots/en/buttons-per-app-dark.png" media="(prefers-color-scheme: dark)">
-              <img src="../assets/shots/en/buttons-per-app-light.png" width="760" height="340" alt="Mouse button actions, with a choice of their own for Safari." loading="lazy">
+              <source srcset="../assets/shots/en/devices-dark.png?v=0a04f01e" media="(prefers-color-scheme: dark)">
+              <img src="../assets/shots/en/devices-light.png?v=0a04f01e" width="1180" height="820" alt="Peripheral Hub home screen with a keyboard, a mouse at 100% battery and headphones.">
             </picture>
           </div>
-          <figcaption aria-hidden="true">Mouse button actions, with a choice of their own for Safari.</figcaption>
-        </figure>
+          <div class="frame popover">
+            <picture>
+              <source srcset="../assets/shots/en/menubar-dark.png?v=0a04f01e" media="(prefers-color-scheme: dark)">
+              <img src="../assets/shots/en/menubar-light.png?v=0a04f01e" width="340" height="440" alt="Peripheral Hub menu next to the clock, with the mouse battery and the system equalizer.">
+            </picture>
+          </div>
+        </div>
       </div>
-      <div class="show-row reverse">
-        <div class="show-text reveal"><h2>Your mouse wheel, as smooth as a trackpad</h2><p>Turn on smooth scrolling, set the speed and try it right there. If the app quits, scrolling goes back to normal at once.</p></div>
-        <figure class="reveal">
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><img src="../assets/devices/switch-pro-controller.png" alt="" width="80" height="80"><img src="../assets/devices/g-pro-superlight.png" alt="" width="80" height="80"><img src="../assets/devices/airpods-pro.png" alt="" width="80" height="80"><img src="../assets/devices/logitech-g502.png" alt="" width="80" height="80"><img src="../assets/devices/hyperx-cloud.png" alt="" width="80" height="80"><img src="../assets/devices/magic-trackpad.png" alt="" width="80" height="80"><img src="../assets/devices/airpods-max.png" alt="" width="80" height="80"><img src="../assets/devices/dualsense.png" alt="" width="80" height="80"><img src="../assets/devices/galaxy-buds.png" alt="" width="80" height="80"><img src="../assets/devices/mx-ergo.png" alt="" width="80" height="80"><img src="../assets/devices/mx-keys.png" alt="" width="80" height="80"><img src="../assets/devices/sennheiser-momentum.png" alt="" width="80" height="80"><img src="../assets/devices/powerbeats-pro.png" alt="" width="80" height="80"><img src="../assets/devices/airpods.png" alt="" width="80" height="80"><img src="../assets/devices/nothing-ear.png" alt="" width="80" height="80"><img src="../assets/devices/keychron.png" alt="" width="80" height="80"><img src="../assets/devices/xbox-controller.png" alt="" width="80" height="80"><img src="../assets/devices/jabra-evolve2.png" alt="" width="80" height="80"><img src="../assets/devices/magic-keyboard.png" alt="" width="80" height="80"><img src="../assets/devices/sony-wf-1000xm.png" alt="" width="80" height="80"><img src="../assets/devices/arctis-nova.png" alt="" width="80" height="80"><img src="../assets/devices/aula-f75.png" alt="" width="80" height="80"><img src="../assets/devices/logitech-k380.png" alt="" width="80" height="80"><img src="../assets/devices/switch-pro-controller.png" alt="" width="80" height="80"><img src="../assets/devices/g-pro-superlight.png" alt="" width="80" height="80"><img src="../assets/devices/airpods-pro.png" alt="" width="80" height="80"><img src="../assets/devices/logitech-g502.png" alt="" width="80" height="80"><img src="../assets/devices/hyperx-cloud.png" alt="" width="80" height="80"><img src="../assets/devices/magic-trackpad.png" alt="" width="80" height="80"><img src="../assets/devices/airpods-max.png" alt="" width="80" height="80"><img src="../assets/devices/dualsense.png" alt="" width="80" height="80"><img src="../assets/devices/galaxy-buds.png" alt="" width="80" height="80"><img src="../assets/devices/mx-ergo.png" alt="" width="80" height="80"><img src="../assets/devices/mx-keys.png" alt="" width="80" height="80"><img src="../assets/devices/sennheiser-momentum.png" alt="" width="80" height="80"><img src="../assets/devices/powerbeats-pro.png" alt="" width="80" height="80"><img src="../assets/devices/airpods.png" alt="" width="80" height="80"><img src="../assets/devices/nothing-ear.png" alt="" width="80" height="80"><img src="../assets/devices/keychron.png" alt="" width="80" height="80"><img src="../assets/devices/xbox-controller.png" alt="" width="80" height="80"><img src="../assets/devices/jabra-evolve2.png" alt="" width="80" height="80"><img src="../assets/devices/magic-keyboard.png" alt="" width="80" height="80"><img src="../assets/devices/sony-wf-1000xm.png" alt="" width="80" height="80"><img src="../assets/devices/arctis-nova.png" alt="" width="80" height="80"><img src="../assets/devices/aula-f75.png" alt="" width="80" height="80"><img src="../assets/devices/logitech-k380.png" alt="" width="80" height="80"></div></div>
+
+    <section id="recursos" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker reveal"><b>01</b>Features</p>
+          <h2 data-split>What it does</h2>
+          <p class="section-lead reveal">Everything runs on your computer, without installing each maker's software. What is still being tested is marked.</p>
+        </header>
+        <div class="feat-grid">
+          <div class="stage" aria-hidden="true">
+            <div class="stage-top">
+              <span class="stage-count"><b>01</b> / 06</span>
+              <span class="stage-bar"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="stage-slot"></div>
+          </div>
+          <div class="feats">
+            <article class="feat">
+              <div class="viz">
+                <div class="actor"><img class="sprite" src="../assets/devices/headset.png" alt="" width="64" height="64" data-sprite="headset"></div>
+                <div class="hud hud-battery" aria-hidden="true"><span class="cells"></span><b></b></div>
+              </div>
+              <div class="feat-text"><h3>Battery always in sight</h3><p>Percentage next to the clock, a notice when it runs low and a history of the last days. The app only shows numbers the device or the system report: never a made-up battery level.</p></div>
+            </article>
+            <article class="feat">
+              <div class="viz">
+                <div class="actor"><img class="sprite" src="../assets/devices/mx-ergo.png" alt="" width="64" height="64" data-sprite="mx-ergo"></div>
+                <div class="hud hud-keys" aria-hidden="true">
+                  <kbd><svg viewBox="0 0 12 12"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></kbd>
+                  <kbd><svg viewBox="0 0 12 12"><path d="M2 2h3v3H2zM7 2h3v3H7zM2 7h3v3H2zM7 7h3v3H7z" fill="currentColor"/></svg></kbd>
+                  <kbd><svg viewBox="0 0 12 12"><path d="M4.5 2.5 8 6 4.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></kbd>
+                </div>
+              </div>
+              <div class="feat-text"><h3>Buttons your way</h3><p>Switch desktops with the side buttons, see all your windows or use gestures with the middle button. You can have different actions in each app and adjust the sensitivity (DPI). Available on <a class='link' href='#aparelhos'>compatible mice</a>.</p></div>
+            </article>
+            <article class="feat">
+              <div class="viz">
+                <div class="actor"><img class="sprite" src="../assets/devices/mouse.png" alt="" width="64" height="64" data-sprite="mouse"></div>
+                <div class="hud hud-scroll" aria-hidden="true"><span class="lane step"><i></i></span><span class="lane glide"><i></i></span></div>
+              </div>
+              <div class="feat-text"><h3>Smooth scrolling</h3><p>Each click of the wheel glides instead of jumping. Pick the speed and the direction of the wheel alone, without touching the trackpad.</p></div>
+            </article>
+            <article class="feat">
+              <div class="viz">
+                <div class="actor"><img class="sprite" src="../assets/devices/headphones.png" alt="" width="64" height="64" data-sprite="headphones"></div>
+                <div class="hud hud-anc" aria-hidden="true">
+                  <svg viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M0 12 6 4l6 15 6-12 6 9 6-13 6 17 6-11 6 6 6-10 6 13 6-10 6 13 6-15 6 8 6-10 6 13 6-8 6 6 6-8 6 5" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+                  <span class="switch"><i></i></span>
+                </div>
+              </div>
+              <div class="feat-text"><h3>Noise and sound</h3><p>Noise cancelling, ambient mode, the headphones' own equalizer and automatic pause when you speak, without reaching for your phone. Available on <a class='link' href='#aparelhos'>compatible headphones</a>.</p></div>
+            </article>
+            <article class="feat">
+              <div class="viz">
+                <div class="actor"><img class="sprite" src="../assets/devices/speaker.png" alt="" width="64" height="64" data-sprite="speaker"></div>
+                <div class="hud hud-eq" aria-hidden="true"><i style="--a:.5;--b:.9"></i><i style="--a:.62;--b:.78"></i><i style="--a:.72;--b:.55"></i><i style="--a:.55;--b:.4"></i><i style="--a:.4;--b:.34"></i><i style="--a:.34;--b:.5"></i><i style="--a:.45;--b:.7"></i><i style="--a:.6;--b:.84"></i><i style="--a:.78;--b:.6"></i><i style="--a:.9;--b:.44"></i></div>
+              </div>
+              <div class="feat-text"><h3>System equalizer <span class="beta">Beta</span></h3><p>Shapes the sound of every app, with presets and a curve for each output. Today it works on wired output; not yet on Bluetooth headphones.</p></div>
+            </article>
+            <article class="feat">
+              <div class="viz">
+                <div class="actor"><img class="sprite" src="../assets/devices/usb-receiver.png" alt="" width="64" height="64" data-sprite="usb-receiver"></div>
+                <div class="hud hud-profiles" aria-hidden="true"><span><i></i><u style="width:20px"></u></span><span><i></i><u style="width:30px"></u></span><span><i></i><u style="width:14px"></u></span></div>
+              </div>
+              <div class="feat-text"><h3>Profiles and backup</h3><p>Save your settings in profiles and switch with one click. Move everything to another computer in a single file.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section showcase wrap">
+      <article class="scene">
+        <div class="scene-text"><h2 data-split>One button, one action, one app at a time</h2><p class="reveal">In the browser the Back button goes back a page; in the file manager, it goes back a folder. Whatever you leave alone follows the general choice. All without the maker's own software.</p></div>
+        <figure class="scene-shot" data-scroll>
           <div class="frame">
             <picture>
-              <source srcset="../assets/shots/en/mouse-scrolling-dark.png" media="(prefers-color-scheme: dark)">
-              <img src="../assets/shots/en/mouse-scrolling-light.png" width="680" height="640" alt="Mouse scrolling settings: smooth scrolling, speed 1.5x and wheel direction." loading="lazy">
+              <source srcset="../assets/shots/en/buttons-per-app-dark.png?v=0a04f01e" media="(prefers-color-scheme: dark)">
+              <img src="../assets/shots/en/buttons-per-app-light.png?v=0a04f01e" width="760" height="340" alt="Mouse button actions, with a choice of their own for the browser." loading="lazy">
+            </picture>
+          </div>
+          <figcaption aria-hidden="true">Mouse button actions, with a choice of their own for the browser.</figcaption>
+        </figure>
+      </article>
+      <article class="scene">
+        <div class="scene-text">
+          <h2 data-split>Your mouse wheel, as smooth as a trackpad</h2>
+          <p class="reveal">Turn on smooth scrolling, set the speed and try it right there. If the app quits, scrolling goes back to normal at once.</p>
+          <div class="try reveal" data-smooth hidden>
+            <button type="button" class="button secondary" aria-pressed="false" data-on="Try it on this page" data-off="Turn the demo off">Try it on this page</button>
+            <p>A demo done by the browser, on this page only. Use a mouse with a wheel to feel the difference.</p>
+          </div>
+        </div>
+        <figure class="scene-shot" data-scroll>
+          <div class="frame">
+            <picture>
+              <source srcset="../assets/shots/en/mouse-scrolling-dark.png?v=0a04f01e" media="(prefers-color-scheme: dark)">
+              <img src="../assets/shots/en/mouse-scrolling-light.png?v=0a04f01e" width="680" height="640" alt="Mouse scrolling settings: smooth scrolling, speed 1.5x and wheel direction." loading="lazy">
             </picture>
           </div>
           <figcaption aria-hidden="true">Mouse scrolling settings: smooth scrolling, speed 1.5x and wheel direction.</figcaption>
         </figure>
-      </div>
-      <div class="show-row">
-        <div class="show-text reveal"><h2>One equalizer for every app <span class="beta">Beta</span></h2><p>Ten bands, ready-made presets and a separate curve for each audio output. Nothing is installed in the system: the app uses the system's own audio capture, which asks for your permission.</p></div>
-        <figure class="reveal">
+      </article>
+      <article class="scene">
+        <div class="scene-text"><h2 data-split>One equalizer for every app <span class="beta">Beta</span></h2><p class="reveal">Ten bands, ready-made presets and a separate curve for each audio output. Nothing is installed in the system: the app uses the system's own audio capture, which asks for your permission.</p></div>
+        <figure class="scene-shot" data-scroll>
           <div class="frame">
             <picture>
-              <source srcset="../assets/shots/en/sound-dark.png" media="(prefers-color-scheme: dark)">
-              <img src="../assets/shots/en/sound-light.png" width="1180" height="820" alt="Sound screen with the ten-band system equalizer." loading="lazy">
+              <source srcset="../assets/shots/en/sound-dark.png?v=0a04f01e" media="(prefers-color-scheme: dark)">
+              <img src="../assets/shots/en/sound-light.png?v=0a04f01e" width="1180" height="820" alt="Sound screen with the ten-band system equalizer." loading="lazy">
             </picture>
           </div>
           <figcaption aria-hidden="true">Sound screen with the ten-band system equalizer.</figcaption>
         </figure>
-      </div>
+      </article>
     </section>
 
-    <section id="aparelhos" class="wrap section">
-      <h2>A drawing for every device</h2>
-      <p class="section-lead">The app recognizes these models by name and shows their pixel-art illustration. Others get a drawing of their kind (mouse, keyboard, headphones, controller).</p>
-      <div class="gallery">
-<div><h3>Headphones</h3><ul>
-<li><img src="../assets/devices/airpods-pro.png" alt="" width="84" height="84" loading="lazy"><span>AirPods Pro</span></li>
-<li><img src="../assets/devices/airpods-max.png" alt="" width="84" height="84" loading="lazy"><span>AirPods Max</span></li>
-<li><img src="../assets/devices/airpods.png" alt="" width="84" height="84" loading="lazy"><span>AirPods</span></li>
-<li><img src="../assets/devices/powerbeats-pro.png" alt="" width="84" height="84" loading="lazy"><span>Powerbeats Pro</span></li>
-<li><img src="../assets/devices/galaxy-buds.png" alt="" width="84" height="84" loading="lazy"><span>Galaxy Buds</span></li>
-<li><img src="../assets/devices/nothing-ear.png" alt="" width="84" height="84" loading="lazy"><span>Nothing Ear</span></li>
-<li><img src="../assets/devices/sony-wf-1000xm.png" alt="" width="84" height="84" loading="lazy"><span>Sony WF-1000XM</span></li>
-<li><img src="../assets/devices/sennheiser-momentum.png" alt="" width="84" height="84" loading="lazy"><span>Sennheiser Momentum</span></li>
-<li><img src="../assets/devices/jabra-evolve2.png" alt="" width="84" height="84" loading="lazy"><span>Jabra Evolve2</span></li>
-<li><img src="../assets/devices/hyperx-cloud.png" alt="" width="84" height="84" loading="lazy"><span>HyperX Cloud</span></li>
-<li><img src="../assets/devices/arctis-nova.png" alt="" width="84" height="84" loading="lazy"><span>SteelSeries Arctis</span></li>
+    <section id="aparelhos" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker reveal"><b>02</b>Devices</p>
+          <h2 data-split>Works with many devices</h2>
+          <p class="section-lead reveal">Mice, keyboards, headphones and controllers, over USB or Bluetooth. What you can do with each one depends on what the device itself allows.</p>
+        </header>
+        <div class="compat">
+<p class="legend reveal" aria-hidden="true"><span>On any model</span><span class="some">On compatible models</span></p>
+<div class="compat-row"><h3 class="reveal">Mice and trackpads</h3><ul class="sprites" aria-hidden="true">
+<li class="reveal pop"><img src="../assets/devices/magic-trackpad.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/mx-ergo.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/g-pro-superlight.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/logitech-g502.png" alt="" width="84" height="84" loading="lazy"></li>
+</ul><ul class="can">
+<li class="reveal">Battery and low-battery alert, when the mouse reports it</li>
+<li class="reveal">Smooth scrolling, with wheel speed and direction</li>
+<li class="reveal some">Buttons, gestures and sensitivity (DPI)<span class="vh"> (On compatible models)</span></li>
+<li class="reveal some">Different actions in each app<span class="vh"> (On compatible models)</span></li>
 </ul></div>
-<div><h3>Mice and trackpads</h3><ul>
-<li><img src="../assets/devices/magic-trackpad.png" alt="" width="84" height="84" loading="lazy"><span>Magic Trackpad</span></li>
-<li><img src="../assets/devices/mx-ergo.png" alt="" width="84" height="84" loading="lazy"><span>MX Ergo</span></li>
-<li><img src="../assets/devices/g-pro-superlight.png" alt="" width="84" height="84" loading="lazy"><span>Logitech G Pro X Superlight</span></li>
-<li><img src="../assets/devices/logitech-g502.png" alt="" width="84" height="84" loading="lazy"><span>Logitech G502</span></li>
+<div class="compat-row"><h3 class="reveal">Headphones</h3><ul class="sprites" aria-hidden="true">
+<li class="reveal pop"><img src="../assets/devices/airpods-pro.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/airpods-max.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/airpods.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/powerbeats-pro.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/galaxy-buds.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/nothing-ear.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/sony-wf-1000xm.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/sennheiser-momentum.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/jabra-evolve2.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/hyperx-cloud.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/arctis-nova.png" alt="" width="84" height="84" loading="lazy"></li>
+</ul><ul class="can">
+<li class="reveal">Battery, when the headphones report it</li>
+<li class="reveal">System equalizer on the wired output (beta)</li>
+<li class="reveal some">Noise cancelling and ambient mode<span class="vh"> (On compatible models)</span></li>
+<li class="reveal some">The headphones&#x27; own equalizer<span class="vh"> (On compatible models)</span></li>
 </ul></div>
-<div><h3>Keyboards</h3><ul>
-<li><img src="../assets/devices/magic-keyboard.png" alt="" width="84" height="84" loading="lazy"><span>Magic Keyboard</span></li>
-<li><img src="../assets/devices/keychron.png" alt="" width="84" height="84" loading="lazy"><span>Keychron</span></li>
-<li><img src="../assets/devices/mx-keys.png" alt="" width="84" height="84" loading="lazy"><span>MX Keys</span></li>
-<li><img src="../assets/devices/logitech-k380.png" alt="" width="84" height="84" loading="lazy"><span>Logitech K380</span></li>
-<li><img src="../assets/devices/aula-f75.png" alt="" width="84" height="84" loading="lazy"><span>AULA F75</span></li>
+<div class="compat-row"><h3 class="reveal">Keyboards</h3><ul class="sprites" aria-hidden="true">
+<li class="reveal pop"><img src="../assets/devices/magic-keyboard.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/keychron.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/mx-keys.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/logitech-k380.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/aula-f75.png" alt="" width="84" height="84" loading="lazy"></li>
+</ul><ul class="can">
+<li class="reveal">Battery, when the keyboard reports it</li>
+<li class="reveal">Connection, maker and firmware</li>
 </ul></div>
-<div><h3>Controllers and more</h3><ul>
-<li><img src="../assets/devices/xbox-controller.png" alt="" width="84" height="84" loading="lazy"><span>Xbox Wireless Controller</span></li>
-<li><img src="../assets/devices/dualsense.png" alt="" width="84" height="84" loading="lazy"><span>DualSense</span></li>
-<li><img src="../assets/devices/switch-pro-controller.png" alt="" width="84" height="84" loading="lazy"><span>Switch Pro Controller</span></li>
+<div class="compat-row"><h3 class="reveal">Controllers and more</h3><ul class="sprites" aria-hidden="true">
+<li class="reveal pop"><img src="../assets/devices/xbox-controller.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/dualsense.png" alt="" width="84" height="84" loading="lazy"></li>
+<li class="reveal pop"><img src="../assets/devices/switch-pro-controller.png" alt="" width="84" height="84" loading="lazy"></li>
+</ul><ul class="can">
+<li class="reveal">Name, maker and connection</li>
+<li class="reveal">Battery and firmware, when the system reports them</li>
 </ul></div>
 </div>
-      <p class="note">Recognizing is not the same as controlling. Full controls, for now, cover Logitech mice and keyboards and Sony headphones. For other devices the app shows what the system reports: name, maker, battery and firmware.</p>
+        <p class="note reveal">Advanced controls depend on each maker's protocol, so they cover compatible models. <a class='link' href='#perguntas'>See which ones in the questions</a>.</p>
+      </div>
     </section>
 
-    <section class="wrap section split privacy">
-      <header class="split-head"><h2>Your data stays with you</h2></header>
-      <ul class="checks">
-        <li class="reveal"><strong>No account.</strong> The app only uses the internet if you send feedback through it.</li>
-        <li class="reveal"><strong>It does not record your typing.</strong> The input permission is only used to talk to your mouse and keyboard.</li>
-        <li class="reveal"><strong>Nothing installed in the system.</strong> No drivers, not even for the equalizer.</li>
-        <li class="reveal"><strong>Reports without personal data.</strong> A device report carries no serial number or Bluetooth address.</li>
-      </ul>
+    <section class="privacy">
+      <div class="wrap">
+        <h2 data-split>Your data stays with you</h2>
+        <ul class="pledges">
+          <li class="reveal"><svg class="tick" viewBox="0 0 5 4" aria-hidden="true"><path d="M0 2h1v1H0zM1 3h1v1H1zM2 2h1v1H2zM3 1h1v1H3zM4 0h1v1H4z"/></svg><p><strong>No account.</strong> The app only uses the internet if you send feedback through it.</p></li>
+          <li class="reveal"><svg class="tick" viewBox="0 0 5 4" aria-hidden="true"><path d="M0 2h1v1H0zM1 3h1v1H1zM2 2h1v1H2zM3 1h1v1H3zM4 0h1v1H4z"/></svg><p><strong>It does not record your typing.</strong> The input permission is only used to talk to your mouse and keyboard.</p></li>
+          <li class="reveal"><svg class="tick" viewBox="0 0 5 4" aria-hidden="true"><path d="M0 2h1v1H0zM1 3h1v1H1zM2 2h1v1H2zM3 1h1v1H3zM4 0h1v1H4z"/></svg><p><strong>Nothing installed in the system.</strong> No drivers, not even for the equalizer.</p></li>
+          <li class="reveal"><svg class="tick" viewBox="0 0 5 4" aria-hidden="true"><path d="M0 2h1v1H0zM1 3h1v1H1zM2 2h1v1H2zM3 1h1v1H3zM4 0h1v1H4z"/></svg><p><strong>Reports without personal data.</strong> A device report carries no serial number or Bluetooth address.</p></li>
+        </ul>
+      </div>
     </section>
 
-    <section id="instalar" class="wrap section">
-      <h2>How to install on a Mac</h2>
-      <p class="section-lead">This test version has not gone through Apple's check (notarization) yet, so macOS asks for one extra confirmation the first time.</p>
-      <ol class="steps">
-        <li class="reveal"><span class="step-n">1</span><h3>Download and drag</h3><p>Open the downloaded file and drag Peripheral Hub to the Applications folder.</p></li>
-        <li class="reveal"><span class="step-n">2</span><h3>Open it once</h3><p>macOS says it could not verify the developer. Close the message.</p></li>
-        <li class="reveal"><span class="step-n">3</span><h3>Allow it in Settings</h3><p>In System Settings › Privacy & Security, click <em>Open Anyway</em> next to Peripheral Hub and confirm with your Mac password.</p></li>
-      </ol>
-      <div class="perms">
-        <h3>Permissions the app asks for, only when needed</h3>
-        <dl>
-          <div><dt>Input Monitoring</dt><dd>To set up mice and keyboards.</dd></div>
-          <div><dt>Bluetooth</dt><dd>For Bluetooth headphones and peripherals, such as Sony's.</dd></div>
-          <div><dt>Accessibility</dt><dd>Only if you put system actions on mouse buttons.</dd></div>
-          <div><dt>System Audio Recording</dt><dd>Only if you turn on the system equalizer.</dd></div>
-        </dl>
-        <p class="tip">Using Logi Options+? Quit it before changing mouse buttons in Peripheral Hub: both compete for the same buttons.</p>
+    <section id="instalar" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker reveal"><b>03</b>Install</p>
+          <h2 data-split>How to install on a Mac</h2>
+          <p class="section-lead reveal">This test version has not gone through Apple's check (notarization) yet, so macOS asks for one extra confirmation the first time.</p>
+        </header>
+        <ol class="steps" data-scroll="0.55">
+          <li class="reveal"><span class="step-n">1</span><h3>Download and drag</h3><p>Open the downloaded file and drag Peripheral Hub to the Applications folder.</p></li>
+          <li class="reveal"><span class="step-n">2</span><h3>Open it once</h3><p>macOS says it could not verify the developer. Close the message.</p></li>
+          <li class="reveal"><span class="step-n">3</span><h3>Allow it in Settings</h3><p>In System Settings › Privacy & Security, click <em>Open Anyway</em> next to Peripheral Hub and confirm with your Mac password.</p></li>
+        </ol>
+        <div class="perms reveal">
+          <h3>Permissions the app asks for, only when needed</h3>
+          <dl>
+            <div><dt>Input Monitoring</dt><dd>To set up mice and keyboards.</dd></div>
+            <div><dt>Bluetooth</dt><dd>For Bluetooth headphones and peripherals.</dd></div>
+            <div><dt>Accessibility</dt><dd>Only if you put system actions on mouse buttons.</dd></div>
+            <div><dt>System Audio Recording</dt><dd>Only if you turn on the system equalizer.</dd></div>
+          </dl>
+          <p class="tip">Using the mouse maker's own app? Quit it before changing mouse buttons in Peripheral Hub: both compete for the same buttons.</p>
+        </div>
       </div>
     </section>
 
     
-    <section id="apoiar" class="wrap section">
-      <div class="support reveal">
-        <div>
-          <h2>Talk to us and support the project</h2>
-          <p class="section-lead">Found a problem, have an idea or want to share your opinion? Send it through the form or from the app itself, in Settings › Feedback. If Peripheral Hub helps you, you can chip in any amount you like.</p>
-        </div>
-        <div class="support-actions">
-          <a class="button secondary" href="https://docs.google.com/forms/d/e/1FAIpQLScW6VPp5baUFI_4jKWSZk5FcMdqGNnlb-GT0EVz1MVrsEzsbQ/viewform" rel="noopener">Send feedback</a>
-          <a class="button" href="https://ko-fi.com/jotaf" rel="noopener">Support on Ko-fi</a>
+    <section id="apoiar" class="section">
+      <div class="wrap">
+        <div class="support">
+          <svg class="heart" viewBox="0 0 7 6" aria-hidden="true"><path d="M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z"/></svg>
+          <h2 data-split>Talk to us and support the project</h2>
+          <p class="section-lead reveal">Found a problem, have an idea or want to share your opinion? Send it through the form or from the app itself, in Settings › Feedback. If Peripheral Hub helps you, you can chip in any amount you like.</p>
+          <div class="support-actions reveal">
+            <a class="button secondary" href="https://docs.google.com/forms/d/e/1FAIpQLScW6VPp5baUFI_4jKWSZk5FcMdqGNnlb-GT0EVz1MVrsEzsbQ/viewform" rel="noopener"><span>Send feedback</span></a>
+            <a class="button" href="https://ko-fi.com/jotaf" rel="noopener"><span>Support on Ko-fi</span></a>
+          </div>
         </div>
       </div>
     </section>
     
 
-    <section id="perguntas" class="wrap section split faq">
-      <header class="split-head"><h2>Questions</h2></header>
-      <div>
-        <details><summary>Is it safe to open despite the macOS warning?</summary><p>The warning appears because this test version has not gone through Apple's automated check, which requires a paid developer account. It does not mean something is wrong with the app, only that Apple has not checked it yet. If you prefer to wait, future versions may arrive verified.</p></details>
-        <details><summary>Is there a Windows or Linux version?</summary><p>The Windows and Linux versions are in development. Their downloads will appear on this page once each one is ready and tested with real devices.</p></details>
-        <details><summary>Does it work on Intel Macs?</summary><p>The app is universal, but so far it has only been tested on Apple silicon Macs. It needs macOS 15 (Sequoia) or later.</p></details>
-        <details><summary>My device shows up, but without controls. Why?</summary><p>Controlling a device requires knowing the maker's protocol. Today the app talks to Logitech mice and keyboards and to Sony headphones. Other devices show what the system reports.</p></details>
-        <details><summary>Does the app need to stay open?</summary><p>It lives next to the clock and can open when your computer starts. Custom buttons and scrolling need it running. Scrolling goes back to the system default at once if it quits.</p></details>
-        <details><summary>How do I report a problem or suggest something?</summary><p>In the app, under Settings › Feedback, or with the Send feedback button on this page. You can include technical details about the app and your devices, without names, serial numbers or addresses.</p></details>
+    <section id="perguntas" class="section faq">
+      <div class="wrap faq-grid">
+        <header class="faq-head">
+          <p class="kicker reveal"><b>04</b>FAQ</p>
+          <h2 data-split>Common questions</h2>
+        </header>
+        <div class="faq-list">
+          <details class="reveal"><summary>Is it safe to open despite the macOS warning?</summary><p>The warning appears because this test version has not gone through Apple's automated check, which requires a paid developer account. It does not mean something is wrong with the app, only that Apple has not checked it yet. If you prefer to wait, future versions may arrive verified.</p></details>
+          <details class="reveal"><summary>Is there a Windows or Linux version?</summary><p>The Windows and Linux versions are in development. Their downloads will appear on this page once each one is ready and tested with real devices.</p></details>
+          <details class="reveal"><summary>Does it work on Intel Macs?</summary><p>The app is universal and needs macOS 15 (Sequoia) or later. On Intel Macs it has not been verified yet.</p></details>
+          <details class="reveal"><summary>My device shows up, but without controls. Why?</summary><p>Controlling a device requires knowing the maker's protocol. Today the app talks to Logitech mice and keyboards and to Sony headphones. Other devices show what the system reports.</p></details>
+          <details class="reveal"><summary>Does the app need to stay open?</summary><p>It lives next to the clock and can open when your computer starts. Custom buttons and scrolling need it running. Scrolling goes back to the system default at once if it quits.</p></details>
+          <details class="reveal"><summary>How do I report a problem or suggest something?</summary><p>In the app, under Settings › Feedback, or with the Send feedback button on this page. You can include technical details about the app and your devices, without names, serial numbers or addresses.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <h2 data-split>Try it on your Mac.</h2>
+        <div class="cta reveal">
+          <a class="button big" href="../downloads/PeripheralHub-0.3.0.dmg" download>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path class="arrow" d="M9 2v9m0 0 3.5-3.5M9 11 5.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 14.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Download for Mac</span>
+          </a>
+          
+          <a class="link" href="#instalar">How to install</a>
+        </div>
+        <p class="meta reveal">Mac: 14.3 MB · macOS 15 or later</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-inner">
-      <div class="brand">
-        <img src="../assets/logo.png" alt="" width="22" height="22">
-        <span>Peripheral Hub 0.3.0</span>
-      </div>
-      <p>Apple, Microsoft, Logitech, Sony, Samsung, Razer, Nintendo and the other brands mentioned belong to their owners. Peripheral Hub is not affiliated with any of them. Pixel-art illustrations made for Peripheral Hub. Equalizer presets from eqMac (Apache 2.0 license).</p>
+    <div class="wrap footer-top">
+      <p>The brands mentioned belong to their owners. Peripheral Hub is not affiliated with any maker. Pixel-art illustrations made for Peripheral Hub. Equalizer presets from eqMac (Apache 2.0 license).</p>
+      <a class="link" href="#topo">Back to top</a>
+    </div>
+    <div class="wordmark" aria-hidden="true" data-scroll="self"><span>Peripheral Hub</span></div>
+    <div class="wrap footer-bottom">
+      <span class="brand"><img src="../assets/logo.png" alt="" width="20" height="20">Peripheral Hub 0.3.0</span>
+      <nav class="langs" aria-label="Language"><a href="../pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt" title="Português">PT</a><a href="../en/" hreflang="en" lang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="../es/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
     </div>
   </footer>
 
-  <script>
-    // Remember the language picked by hand, so the root page opens it next time.
-    document.querySelectorAll('.langs a').forEach(function (a) {
-      a.addEventListener('click', function () { try { localStorage.setItem('ph-lang', a.dataset.lang); } catch (e) {} });
-    });
-    // A hint for visitors on other systems; the Mac download works from any of them.
-    (function () {
-      var ua = navigator.userAgent, platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-      var note = document.querySelector('.os-note'), key = null;
-      if (/Android|iPhone|iPad|iPod/i.test(ua)) key = 'mobile';
-      else if (/Win/i.test(platform)) key = 'windows';
-      else if (/Linux|X11/i.test(platform) && !/CrOS/i.test(ua)) key = 'linux';
-      if (key && note.dataset[key]) { note.textContent = note.dataset[key]; note.hidden = false; }
-    })();
-    // The bar under the navigation shows once the page moves.
-    (function () {
-      var nav = document.querySelector('.nav'), ticking = false;
-      function update() { nav.classList.toggle('scrolled', window.scrollY > 4); ticking = false; }
-      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-      update();
-    })();
-    // Sections fade in as they reach the screen. Without the observer, or with reduced motion,
-    // everything is simply shown.
-    (function () {
-      var items = document.querySelectorAll('.reveal, .gallery > div');
-      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (still || !('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
-      var seen = new IntersectionObserver(function (entries) {
-        var n = 0;   // items entering together come in one after another
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.style.transitionDelay = Math.min(n++, 4) * 70 + 'ms';
-          entry.target.classList.add('in');
-          seen.unobserve(entry.target);
-        });
-      }, { rootMargin: '0px 0px -6% 0px' });
-      items.forEach(function (el) { seen.observe(el); });
-    })();
-  </script>
+  <script src="../app.js?v=270ee7f7"></script>
 </body>
 </html>
